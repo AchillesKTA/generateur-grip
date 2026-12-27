@@ -1,8 +1,10 @@
 # Générateur de grip
 
-Plugiciel SolidCraft.
+![Générateur de grip](couverture.png)
 
-Motif de grip (carrés, ronds, traits) en relief ou en creux sur face plane ou cylindre.
+Motif de grip en carrés, ronds ou traits, en relief ou en creux, sur une face plane ou un cylindre.
+
+L'image montre une plaque simple avec un motif de carrés en creux.
 
 Version actuelle : 0.2.6
 
