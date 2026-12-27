@@ -1,0 +1,174 @@
+{
+  "id": "generateur-grip",
+  "name": "Générateur de grip",
+  "version": "0.2.6",
+  "description": "Motif de grip (carrés, ronds, traits) en relief ou en creux sur face plane ou cylindre.",
+  "capabilities": [
+    "commands@0.1",
+    "dialog@0.1"
+  ],
+  "runtime": {
+    "module": "generateur-grip.wasm",
+    "commands": [
+      "document.inspect",
+      "document.metadata",
+      "model.faces",
+      "sketch.create",
+      "sketch.inspect",
+      "sketch.rectangle.two_point",
+      "sketch.circle.center",
+      "sketch.delete",
+      "sketch.finish",
+      "solid.emboss",
+      "solid.combine",
+      "browser.visibility"
+    ],
+    "entries": [
+      {
+        "name": "grip",
+        "effect": "edit",
+        "dialog_hook": false,
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Générateur de grip"
+          },
+          {
+            "kind": "menu",
+            "name": "Générateur de grip"
+          }
+        ],
+        "input_schema": {
+          "type": "object",
+          "title": "Générateur de grip",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-preview": false,
+          "description": "Motif antidérapant sur une face plane ou cylindrique (détecté auto). Les sections se replient ; la carte défile si besoin.",
+          "required": [
+            "face"
+          ],
+          "properties": {
+            "face": {
+              "type": "array",
+              "title": "Face",
+              "description": "Une seule face du corps à modifier (plane ou cylindre).",
+              "minItems": 1,
+              "maxItems": 1,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              },
+              "x-solidcraft-section": "Face"
+            },
+            "mode": {
+              "type": "string",
+              "title": "Mode",
+              "default": "creux",
+              "oneOf": [
+                {
+                  "const": "relief",
+                  "title": "relief"
+                },
+                {
+                  "const": "creux",
+                  "title": "creux"
+                }
+              ]
+            },
+            "profondeur": {
+              "type": "number",
+              "title": "Profondeur / hauteur (mm)",
+              "default": 0.4,
+              "minimum": 0.05,
+              "maximum": 3
+            },
+            "fusion": {
+              "type": "boolean",
+              "title": "Fusionner avec le corps",
+              "description": "Joint le motif au corps de la face choisie. Décoche (relief) pour garder des corps séparés.",
+              "default": true
+            },
+            "motif": {
+              "type": "string",
+              "title": "Motif",
+              "default": "carres",
+              "oneOf": [
+                {
+                  "const": "carres",
+                  "title": "carrés"
+                },
+                {
+                  "const": "ronds",
+                  "title": "ronds"
+                },
+                {
+                  "const": "traits_v",
+                  "title": "traits verticaux"
+                },
+                {
+                  "const": "traits_h",
+                  "title": "traits horizontaux"
+                }
+              ],
+              "x-solidcraft-section": "Motif"
+            },
+            "lignes": {
+              "type": "number",
+              "title": "Nombre de lignes",
+              "description": "Sur un cylindre : rangées en hauteur. Sur un plan : lignes.",
+              "default": 5,
+              "minimum": 1,
+              "maximum": 20
+            },
+            "colonnes": {
+              "type": "number",
+              "title": "Nombre de colonnes",
+              "description": "Sur un cylindre : autour à parts égales (360°). Sur un plan : colonnes.",
+              "default": 5,
+              "minimum": 1,
+              "maximum": 20
+            },
+            "zone": {
+              "type": "string",
+              "title": "Zone",
+              "default": "toute",
+              "oneOf": [
+                {
+                  "const": "toute",
+                  "title": "toute la face"
+                },
+                {
+                  "const": "dediee",
+                  "title": "zone dédiée (bientôt)"
+                }
+              ],
+              "x-solidcraft-section": "Options",
+              "x-solidcraft-section-open": false
+            },
+            "marge": {
+              "type": "number",
+              "title": "Marge au bord (mm)",
+              "description": "Distance libre entre le motif et le bord de la face.",
+              "default": 1,
+              "minimum": 0,
+              "maximum": 20,
+              "x-solidcraft-visible-when": {
+                "field": "zone",
+                "eq": "toute"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "limits": {
+      "fuel": 2000000000,
+      "memory_mib": 64,
+      "deadline_ms": 30000
+    }
+  }
+}
